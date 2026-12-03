@@ -1,0 +1,44 @@
+name: Update dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 20 * * *"   # 2:00 AM India time
+  push:
+    branches: [main]
+    paths: ["scripts/**", "data/overrides.json", "assets/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python scripts/build.py
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      - name: Save film details
+        run: |
+          git config user.name "Melvin Varghese"
+          git config user.email "36334526+melvinvarghese@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Update film data" && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
