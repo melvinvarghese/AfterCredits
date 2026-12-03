@@ -2,6 +2,7 @@
 import csv, io, json, os, re, shutil, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import xml.etree.ElementTree as ET
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,7 +143,49 @@ def enrich(keys):
     return cache
 
 
+FEED = "https://letterboxd.com/melvin_varghese/rss/"
+
+
+def update_ratings():
+    """Merge an uploaded ratings.csv and the Letterboxd feed into ratings.json."""
+    saved = {}
+    for key, value in load("ratings.json").items():
+        name, year = key.rsplit("|", 1)
+        saved[(simple(name), year)] = (name, value)
+
+    upload = ROOT / "data" / "ratings.csv"
+    if upload.exists():
+        with open(upload, newline="", encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                if row.get("Name") and row.get("Rating"):
+                    saved[(simple(row["Name"]), row.get("Year"))] = (row["Name"], float(row["Rating"]))
+        upload.unlink()  # used once, so it cannot overwrite newer ratings later
+
+    try:
+        raw = os.environ.get("FEED_PATH")
+        if raw:
+            raw = Path(raw).read_bytes()
+        else:
+            request = urllib.request.Request(FEED, headers={"User-Agent": "AfterCredits"})
+            raw = urllib.request.urlopen(request, timeout=30).read()
+        ns = "{https://letterboxd.com}"
+        count = 0
+        for item in reversed(list(ET.fromstring(raw).iter("item"))):  # newest wins
+            name, year, rating = (item.findtext(ns + tag) for tag in ("filmTitle", "filmYear", "memberRating"))
+            if name and year and rating:
+                saved[(simple(name), year)] = (name, float(rating))
+                count += 1
+        print(f"Read {count} ratings from the Letterboxd feed")
+    except (OSError, ET.ParseError, ValueError) as error:
+        print(f"::warning::Letterboxd feed not read: {error}")
+
+    out = {f"{name}|{year}": value for (_, year), (name, value) in saved.items()}
+    (ROOT / "data" / "ratings.json").write_text(
+        json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def main():
+    update_ratings()
     movies, series = read_workbook()
     logged = {(simple(m[0]), m[1]) for m in movies}
     earlier = [[n, y, "Not entered", 0] for n, y in load("earlier.json") if (simple(n), y) not in logged]

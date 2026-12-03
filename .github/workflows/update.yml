@@ -6,7 +6,7 @@ on:
     - cron: "30 20 * * *"   # 2:00 AM India time
   push:
     branches: [main]
-    paths: ["scripts/**", "data/overrides.json", "assets/**", ".github/workflows/**"]
+    paths: ["scripts/**", "data/overrides.json", "data/ratings.csv", "assets/**", ".github/workflows/**"]
 
 permissions:
   contents: write
