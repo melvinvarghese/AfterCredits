@@ -207,7 +207,7 @@ def main():
             else:
                 lang = info["lang"]
         rows.append([name, year, lang, watched, ratings.get((simple(name), str(year))),
-                     info.get("poster"), info.get("genres", []), info.get("runtime"), info.get("director")])
+                     info.get("poster"), info.get("genres", []), info.get("runtime"), info.get("director"), info.get("id")])
     catalog = [[key, name, year or "", lang, watched or "", info.get("id", ""), info.get("poster") or ""]
                for (name, year, lang, watched), key in zip(movies, keys)
                for info in [cache.get(key, {})]]
