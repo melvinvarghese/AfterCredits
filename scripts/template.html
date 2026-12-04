@@ -27,11 +27,17 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
 @media(max-width:620px){.w{padding:0 14px}nav{gap:2px;padding:12px 0}nav strong{width:100%;font-size:21px;margin-bottom:4px}nav a{padding:8px 11px;font-size:12px}.hero{min-height:300px;margin:18px 0;padding:28px 22px}.hero:after{right:-95px;opacity:.55}.hero:before{right:16px;bottom:14px;font-size:8px}.kp{grid-template-columns:1fr 1fr}.grid{gap:12px}section{padding:15px}.rec,.gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#stats{grid-template-columns:1fr}th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){display:none}td{overflow-wrap:anywhere}.f{grid-template-columns:1fr 1fr}h2{font-size:21px}}
 /* Hero artwork and responsive layout refinements */
 .hero:after{content:none}
-.hero-art{position:absolute;z-index:1;right:8%;top:50%;transform:translateY(-50%) rotate(3deg);display:block;width:clamp(145px,18vw,205px);aspect-ratio:2/3;margin:0;border:1px solid #d9a86c88;border-radius:5px;overflow:hidden;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 18px 48px #0009,0 0 0 8px #d9a86c0b}
-.hero-art img{display:block;width:100%;height:100%;object-fit:cover}
-.hero-fallback{height:100%;display:grid;place-items:center;padding:12px;text-align:center;color:#d9a86c;font:18px/1.2 Georgia,serif}
-.hero-art figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 9px 9px;background:linear-gradient(transparent,#000e);font-size:11px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero>div{max-width:calc(100% - 230px)}
+.hero-art{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:clamp(270px,34vw,390px);margin:0;padding:10px;overflow:visible;background:#1119;border:1px solid #d9a86c44;border-radius:10px;box-shadow:0 20px 55px #0008;perspective:900px}
+.hero-poster{position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;border:1px solid #d9a86c66;border-radius:4px;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 9px 22px #0009}
+.hero-poster:nth-child(1){transform:rotate(-4deg) translateY(3px)}
+.hero-poster:nth-child(2){transform:rotate(3deg) translateY(-4px)}
+.hero-poster:nth-child(3){transform:rotate(2deg) translateY(2px)}
+.hero-poster:nth-child(4){transform:rotate(-3deg) translateY(-3px)}
+.hero-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hero-poster:hover img{transform:scale(1.06)}
+.hero-poster figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 6px;background:linear-gradient(transparent,#000e);font-size:9px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-fallback{height:100%;display:grid;place-items:center;padding:8px;text-align:center;color:#d9a86c;font:14px/1.2 Georgia,serif}
+.hero>div{max-width:calc(100% - 370px)}
 @media(max-width:1000px){
  .grid{grid-template-columns:minmax(0,1fr)}
  #stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -42,8 +48,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
  nav strong{width:100%;font-size:21px;margin:0 0 4px}
  nav a{padding:8px 10px;font-size:12px}
  .hero{min-height:0;margin:16px 0;padding:28px 20px 24px;align-items:flex-start}
- .hero>div{max-width:100%;padding-right:92px}
- .hero-art{right:16px;top:24px;transform:rotate(3deg);width:88px}
+ .hero>div{max-width:100%;padding-right:0}
+ .hero{flex-direction:column}
+ .hero-art{position:relative;right:auto;top:auto;transform:none;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,205px);margin:22px auto 2px;gap:6px;padding:7px}
+ .hero-poster:nth-child(n){transform:none}
  .hero:before{right:14px;bottom:10px;font-size:7px;letter-spacing:.1em}
  h1{font-size:clamp(35px,8vw,48px);line-height:1.02;margin:8px 0 12px}
  .hero p{font-size:14px;line-height:1.5;margin-bottom:16px}
@@ -67,8 +75,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
 }
 @media(max-width:380px){
  .hero{padding:24px 15px 22px}
- .hero>div{padding-right:78px}
- .hero-art{right:10px;width:74px}
+ .hero-art{width:min(100%,185px);gap:5px;padding:6px}
  .hero:before{font-size:6px}
  .kp b{font-size:22px}
  .rec{grid-auto-columns:100px}
@@ -99,12 +106,14 @@ const n_=v=>v.toLocaleString('en-IN');
 $('k').innerHTML=[['#ffe1e0',M.length,'Movies watched'],['#fff0d2',(RT.reduce((s,m)=>s+m[4],0)/RT.length).toFixed(1)+' / 5','Average rating'],['#d9f3e6',M.filter(m=>m[3]==last).length,'Watched in '+last],['#d9f3e6',Math.round(M.reduce((s,m)=>s+(m[7]||0),0)/60),'Hours of films (estimate)'],['#dcebfb',T.reduce((s,t)=>s+(t[2]||0),0),'TV episodes listed']].filter(a=>a[1]!==0).map(([c,v,t])=>`<div style="--c:${c}"><b>${typeof v=='number'?n_(v):v}</b>${t}</div>`).join('');
 const card=m=>`<div><div class="po${m[5]?' img':''}" style="--c:${cl(m[2])}">${m[5]?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w342${m[5]}">`:e(m[0])}</div><div class="cap">${e(m[0])}</div><small>${m[1]||''} ${e(m[2])}${m[4]?' · ★ '+m[4]:''}</small></div>`;
 const recent=M.map((m,i)=>[m,i]).sort((a,b)=>b[0][3]-a[0][3]||b[1]-a[1]).map(a=>a[0]);
-const featured=recent.find(m=>m[5])||recent[0];
-if(featured){
+const heroPool=M.filter(m=>m[5]);
+for(let i=heroPool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[heroPool[i],heroPool[j]]=[heroPool[j],heroPool[i]]}
+const heroPicks=heroPool.slice(0,4);
+if(heroPicks.length){
  const art=$('heroArt');
- art.innerHTML=(featured[5]?'<img src="https://image.tmdb.org/t/p/w500'+e(featured[5])+'" alt="Poster for '+e(featured[0])+'" fetchpriority="high">':'<div class="hero-fallback">'+e(featured[0])+'</div>')+'<figcaption>'+e(featured[0])+(featured[1]?' · '+featured[1]:'')+'</figcaption>';
- const img=art.querySelector('img');
- if(img)img.onerror=()=>{art.innerHTML='<div class="hero-fallback">'+e(featured[0])+'</div><figcaption>'+e(featured[0])+'</figcaption>'};
+ art.setAttribute('aria-label','Four randomly selected movie posters from the collection');
+ art.innerHTML=heroPicks.map((m,i)=>'<div class="hero-poster"><img src="https://image.tmdb.org/t/p/w342'+e(m[5])+'" alt="Poster for '+e(m[0])+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><figcaption>'+e(m[0])+'</figcaption></div>').join('');
+ art.querySelectorAll('img').forEach((img,i)=>{img.onerror=()=>{const m=heroPicks[i];img.parentElement.innerHTML='<div class="hero-fallback">'+e(m[0])+'</div>'}});
 }else $('heroArt').hidden=true;
 $('rec').innerHTML=recent.slice(0,10).map(card).join('');
 const opt=(id,all,a)=>$(id).innerHTML=`<option value="">${all}</option>`+a.map(v=>`<option>${e(v[0])}</option>`).join('');
