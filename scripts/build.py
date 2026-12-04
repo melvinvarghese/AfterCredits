@@ -225,6 +225,8 @@ def main():
     (site / "index.html").write_text(page, encoding="utf-8")
     if (ROOT / "assets" / "tmdb.svg").exists():
         shutil.copy(ROOT / "assets" / "tmdb.svg", site / "tmdb.svg")
+    if (ROOT / "assets" / "favicon.svg").exists():
+        shutil.copy(ROOT / "assets" / "favicon.svg", site / "favicon.svg")
     print(f"{len(rows)} films, {len(series)} series, {len(missing)} not found on TMDB")
 
 
