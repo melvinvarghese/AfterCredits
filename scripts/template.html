@@ -27,15 +27,16 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
 @media(max-width:620px){.w{padding:0 14px}nav{gap:2px;padding:12px 0}nav strong{width:100%;font-size:21px;margin-bottom:4px}nav a{padding:8px 11px;font-size:12px}.hero{min-height:300px;margin:18px 0;padding:28px 22px}.hero:after{right:-95px;opacity:.55}.hero:before{right:16px;bottom:14px;font-size:8px}.kp{grid-template-columns:1fr 1fr}.grid{gap:12px}section{padding:15px}.rec,.gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#stats{grid-template-columns:1fr}th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){display:none}td{overflow-wrap:anywhere}.f{grid-template-columns:1fr 1fr}h2{font-size:21px}}
 /* Hero artwork and responsive layout refinements */
 .hero:after{content:none}
-.hero-art{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:clamp(270px,34vw,390px);margin:0;padding:10px;overflow:visible;background:#1119;border:1px solid #d9a86c44;border-radius:10px;box-shadow:0 20px 55px #0008;perspective:900px}
-.hero-poster{position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;border:1px solid #d9a86c66;border-radius:4px;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 9px 22px #0009}
+.hero{min-height:430px}
+.hero-art{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:clamp(280px,30vw,340px);margin:0;padding:12px;overflow:visible;background:#1119;border:1px solid #d9a86c55;border-radius:12px;box-shadow:0 20px 55px #0008;perspective:900px}
+.hero-poster{position:relative;aspect-ratio:3/4;min-width:0;overflow:hidden;border:1px solid #d9a86c77;border-radius:5px;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 9px 22px #0009}
 .hero-poster:nth-child(1){transform:rotate(-4deg) translateY(3px)}
 .hero-poster:nth-child(2){transform:rotate(3deg) translateY(-4px)}
 .hero-poster:nth-child(3){transform:rotate(2deg) translateY(2px)}
 .hero-poster:nth-child(4){transform:rotate(-3deg) translateY(-3px)}
 .hero-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .hero-poster:hover img{transform:scale(1.06)}
-.hero-poster figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 6px;background:linear-gradient(transparent,#000e);font-size:9px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-poster figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 6px;background:linear-gradient(transparent,#000e);font-size:10px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero-fallback{height:100%;display:grid;place-items:center;padding:8px;text-align:center;color:#d9a86c;font:14px/1.2 Georgia,serif}
 .hero>div{max-width:calc(100% - 370px)}
 @media(max-width:1000px){
