@@ -7,9 +7,22 @@
 nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 0;background:#101112ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 nav strong{font-family:Georgia,serif;font-size:23px;font-weight:600;letter-spacing:.02em;margin-right:auto}nav a{padding:9px 14px;border-radius:999px;color:var(--mu);font-size:13px;font-weight:600}nav a:hover,nav a:first-of-type{background:#252321;color:var(--co)}
 .hero{position:relative;display:flex;align-items:center;min-height:350px;margin:28px 0 20px;padding:clamp(28px,6vw,76px);border:1px solid #3b3329;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 78% 20%,#59432b66,transparent 42%),linear-gradient(115deg,#24201b,#151719 65%,#202326)}
-.hero:after{content:"";position:absolute;right:7%;top:12%;width:220px;height:290px;border:1px solid #d9a86c55;border-radius:5px;transform:rotate(8deg);box-shadow:0 0 0 12px #d9a86c0b,0 24px 70px #0008}
-.hero>div{position:relative;z-index:1;max-width:700px}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.045em;margin:14px 0 18px;font-weight:500;max-width:720px}h1 b{color:var(--co);font-weight:500}.hero p{color:#c2bdb4;font-size:clamp(16px,2vw,19px);max-width:510px;margin:0 0 24px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17191bf2 0%,#17191be8 42%,#17191b25 100%);pointer-events:none;z-index:0}
+.hero>div{position:relative;z-index:2;max-width:700px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.045em;margin:14px 0 18px;font-weight:500;max-width:720px}h1 b{color:var(--co);font-weight:500}.hero p{color:#c2bdb4;font-size:clamp(16px,2vw,19px);max-width:510px;margin:0 0 24px}
 .hero:before{content:"A PERSONAL FILM ARCHIVE  /  EST. 2026";position:absolute;right:35px;bottom:24px;color:#b9a58c;font-size:10px;letter-spacing:.18em;z-index:2}
+
+.hero-art{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:clamp(250px,30vw,320px);margin:0;padding:11px;overflow:visible;background:#1119;border:1px solid #d9a86c55;border-radius:12px;box-shadow:0 20px 55px #0008;perspective:900px}
+.hero-poster{position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;border:1px solid #d9a86c77;border-radius:5px;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 9px 22px #0009}
+.hero-poster:nth-child(1){transform:rotate(-2deg) translateY(2px)}
+.hero-poster:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+.hero-poster:nth-child(3){transform:rotate(1.5deg) translateY(1px)}
+.hero-poster:nth-child(4){transform:rotate(-1.5deg) translateY(-1px)}
+.hero-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-poster figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 6px;background:linear-gradient(transparent,#000e);font-size:10px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-fallback{height:100%;display:grid;place-items:center;padding:8px;text-align:center;color:#d9a86c;font:14px/1.2 Georgia,serif}
+.hero>div{max-width:calc(100% - 330px)}
+
 .btn{display:inline-block;background:var(--co);color:#171513;font-weight:700;padding:11px 19px;border-radius:5px;margin:0 8px 8px 0;font-size:13px}.btn.alt{background:#292c2d;color:var(--ink);border:1px solid #454747}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.kp div{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel)!important;color:var(--mu)}.kp b{display:block;font-family:Georgia,serif;font-size:32px;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:5px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;margin-top:20px;align-items:start}.col{display:grid;gap:16px;min-width:0}
@@ -51,6 +64,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
  .hero{min-height:0;margin:16px 0;padding:28px 20px 24px;align-items:flex-start}
  .hero>div{max-width:100%;padding-right:0}
  .hero{flex-direction:column}
+ .hero-art{position:relative;right:auto;top:auto;transform:none;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,240px);margin:22px auto 2px;gap:7px;padding:8px}
  .hero-art{position:relative;right:auto;top:auto;transform:none;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,205px);margin:22px auto 2px;gap:6px;padding:7px}
  .hero-poster:nth-child(n){transform:none}
  .hero:before{right:14px;bottom:10px;font-size:7px;letter-spacing:.1em}
