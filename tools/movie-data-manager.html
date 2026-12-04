@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Credits · Movie Data Manager</title>
+<style>
+:root{color-scheme:dark;--bg:#101112;--panel:#191b1d;--line:#303235;--ink:#f2eee7;--muted:#a5a19a;--gold:#d9a86c;--teal:#91aaa4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font:600 22px Georgia,serif;letter-spacing:.03em}.brand span{color:var(--gold)}h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(30px,5vw,46px);margin:26px 0 8px}h2{font-size:22px;margin:0 0 14px}
+p{color:var(--muted)}a{color:var(--gold)}button,.btn,input{font:inherit;border:1px solid var(--line);border-radius:7px;padding:10px 13px;background:#222527;color:var(--ink)}button,.btn{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}button.primary,.btn.primary{background:var(--gold);color:#171513;border-color:var(--gold);font-weight:700}button:disabled{opacity:.4;cursor:not-allowed}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px}.stat b{display:block;font:26px Georgia,serif}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 180px 180px;gap:9px;margin-bottom:14px}
+input[type=file]{max-width:100%}input[type=search],input[type=text],input[type=number]{width:100%}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:740px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}tr:last-child td{border:0}.movie{font-weight:650}.sub{font-size:12px;color:var(--muted)}.idinput{width:125px}.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--muted)}.badge.warn{color:#f1c27d;border-color:#705432}.badge.good{color:#9dd1b2;border-color:#355c48}
+.notice{padding:12px 14px;border-radius:8px;background:#242321;color:#d8c6a8;border:1px solid #574832}.empty{text-align:center;padding:30px;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:650px){main{padding:18px 13px 40px}.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}.panel{padding:14px}.row .btn, .row button{flex:1}}
+</style></head>
+<body><main>
+<header><div class="brand">AFTER CREDITS<span>.</span> <span style="color:var(--muted);font:13px system-ui">/ DATA MANAGER</span></div><a href="../" class="small">← Back to archive</a></header>
+<h1>Keep your film archive accurate.</h1>
+<p>Review unmatched titles, find the right TMDB record, and export safe corrections for the next dashboard build.</p>
+<div class="notice"><b>Local-only utility:</b> your files stay in this browser. This page does not write to GitHub or change the public dashboard. Export the updated overrides file and commit it to <code>data/overrides.json</code>.</div>
+<section class="panel">
+<h2>1. Load your data</h2>
+<p class="small">Download <a href="https://github.com/melvinvarghese/AfterCredits/blob/main/data/not_found.csv">not_found.csv</a> and <a href="https://github.com/melvinvarghese/AfterCredits/blob/main/data/overrides.json">overrides.json</a> from the repository, then load them here. You can load either file first.</p>
+<div class="row">
+<label class="grow small">Unmatched movies CSV<br><input id="csv" type="file" accept=".csv,text/csv"></label>
+<label class="grow small">Existing overrides JSON<br><input id="json" type="file" accept=".json,application/json"></label>
+</div>
+<div class="stats"><div class="stat"><b id="total">0</b><span class="small muted">Unmatched titles loaded</span></div><div class="stat"><b id="fixed">0</b><span class="small muted">Corrections prepared</span></div><div class="stat"><b id="dupes">0</b><span class="small muted">Possible duplicate groups</span></div></div>
+</section>
+<section class="panel">
+<h2>2. Review and correct</h2>
+<div class="toolbar"><input id="search" type="search" placeholder="Search titles…"><select id="filter"><option value="all">All records</option><option value="unfixed">Needs correction</option><option value="fixed">Corrected</option><option value="suspect">Suspicious title format</option></select><select id="sort"><option value="name">Sort: title</option><option value="year">Sort: release year</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Original entry</th><th>Year / language</th><th>TMDB match</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty">Load not_found.csv to begin.</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+<h2>3. Export your corrections</h2>
+<p class="small">For each film, open its TMDB search result, confirm the correct title and release year, then copy the numeric TMDB ID into the field. The export preserves existing overrides.</p>
+<div class="row"><button id="export" class="primary" disabled>Download overrides.json</button><button id="clear">Clear prepared corrections</button><span id="status" class="small muted" aria-live="polite"></span></div>
+</section>
+<p class="small muted">After export, replace <code>data/overrides.json</code> in your repository and run the “Update dashboard” workflow. Always verify a movie match before saving it.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let records=[],overrides={};
+function parseCSV(text){const out=[];let row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}else if(c==='"')quoted=true;else if(c===','){row.push(field);field=''}else if(c==='\n'){row.push(field);out.push(row);row=[];field=''}else if(c!=='\r')field+=c}if(field.length||row.length){row.push(field);out.push(row)}const headers=(out.shift()||[]).map(x=>x.trim());return out.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||'').trim()])));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function suspicious(name){return /\.0$/.test(name)||/^\d{4}-\d{2}-\d{2}/.test(name)||/^\d{1,2}:\d{2}/.test(name)}
+function keyOf(r){return r.Key||[r.Name,r.Released,r.Language].join('|')}
+function duplicateGroups(){const map=new Map();records.forEach(r=>{const k=(r.Name||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+r.Released;if(k!=='|')map.set(k,(map.get(k)||0)+1)});return [...map.values()].filter(n=>n>1).length}
+function render(){const q=$('search').value.toLowerCase(),f=$('filter').value,sort=$('sort').value;let list=records.filter(r=>{const key=keyOf(r),fixed=overrides[key]!=null,sus=suspicious(r.Name);return (!q||(r.Name||'').toLowerCase().includes(q))&&(f==='all'||f==='fixed'&&fixed||f==='unfixed'&&!fixed||f==='suspect'&&sus)});list.sort((a,b)=>sort==='year'?(+a.Released||0)-(+b.Released||0):(a.Name||'').localeCompare(b.Name||''));$('rows').innerHTML=list.length?list.map(r=>{const key=keyOf(r),id=overrides[key]??'',name=r.Name||key;const url='https://www.themoviedb.org/search?query='+encodeURIComponent(name);return '<tr><td><div class="movie">'+esc(name)+'</div><div class="sub">'+esc(key)+'</div>'+(suspicious(name)?'<span class="badge warn">Check source title</span>':'')+'</td><td>'+esc(r.Released||'—')+'<div class="sub">'+esc(r.Language||'')+'</div></td><td><input class="idinput" type="number" min="1" step="1" data-key="'+esc(key)+'" value="'+esc(id)+'" placeholder="TMDB ID"></td><td><a class="btn" href="'+url+'" target="_blank" rel="noopener">Find on TMDB ↗</a></td></tr>'}).join(''):'<tr><td colspan="4" class="empty">No matching records.</td></tr>';$('total').textContent=records.length;$('fixed').textContent=Object.keys(overrides).length;$('dupes').textContent=duplicateGroups();$('export').disabled=!Object.keys(overrides).length;}
+$('rows').addEventListener('change',ev=>{const el=ev.target;if(!el.matches('[data-key]'))return;const key=el.dataset.key,value=Number(el.value);if(Number.isInteger(value)&&value>0)overrides[key]=value;else delete overrides[key];$('status').textContent='Correction updated locally.';render()});
+$('csv').addEventListener('change',async ev=>{const file=ev.target.files[0];if(!file)return;records=parseCSV(await file.text());render();$('status').textContent='Loaded '+records.length+' unmatched records.'});
+$('json').addEventListener('change',async ev=>{const file=ev.target.files[0];if(!file)return;try{overrides=JSON.parse(await file.text());render();$('status').textContent='Loaded existing overrides.'}catch{$('status').textContent='Could not read JSON. Check the file format.'}});
+['search','filter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(overrides,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='overrides.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Downloaded overrides.json. Add it to data/overrides.json in GitHub.'};
+$('clear').onclick=()=>{if(confirm('Clear all prepared corrections in this browser?')){overrides={};render();$('status').textContent='Prepared corrections cleared.'}};
+</script></body></html>
