@@ -25,10 +25,57 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
 #more{margin-top:14px}#out>p{color:var(--mu)}footer{height:auto;padding:28px 0;color:var(--mu);font-size:12px;border-top:1px solid var(--line);margin-top:24px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.w{padding:0 14px}nav{gap:2px;padding:12px 0}nav strong{width:100%;font-size:21px;margin-bottom:4px}nav a{padding:8px 11px;font-size:12px}.hero{min-height:300px;margin:18px 0;padding:28px 22px}.hero:after{right:-95px;opacity:.55}.hero:before{right:16px;bottom:14px;font-size:8px}.kp{grid-template-columns:1fr 1fr}.grid{gap:12px}section{padding:15px}.rec,.gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#stats{grid-template-columns:1fr}th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){display:none}td{overflow-wrap:anywhere}.f{grid-template-columns:1fr 1fr}h2{font-size:21px}}
+/* Hero artwork and responsive layout refinements */
+.hero:after{content:none}
+.hero-art{position:absolute;z-index:1;right:8%;top:50%;transform:translateY(-50%) rotate(3deg);display:block;width:clamp(145px,18vw,205px);aspect-ratio:2/3;margin:0;border:1px solid #d9a86c88;border-radius:5px;overflow:hidden;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 18px 48px #0009,0 0 0 8px #d9a86c0b}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-art figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 9px 9px;background:linear-gradient(transparent,#000e);font-size:11px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero>div{max-width:calc(100% - 230px)}
+@media(max-width:1000px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .w{padding:0 14px}
+ nav{position:relative;gap:4px;padding:12px 0;flex-wrap:wrap}
+ nav strong{width:100%;font-size:21px;margin:0 0 4px}
+ nav a{padding:8px 10px;font-size:12px}
+ .hero{min-height:0;margin:16px 0;padding:28px 20px 24px;align-items:flex-start}
+ .hero>div{max-width:100%;padding-right:92px}
+ .hero-art{right:16px;top:24px;transform:rotate(3deg);width:88px}
+ .hero:before{right:14px;bottom:10px;font-size:7px;letter-spacing:.1em}
+ h1{font-size:clamp(35px,8vw,48px);line-height:1.02;margin:8px 0 12px}
+ .hero p{font-size:14px;line-height:1.5;margin-bottom:16px}
+ .btn{display:block;width:fit-content;max-width:100%;margin:0 0 8px;padding:10px 13px;font-size:12px}
+ .kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+ .kp div{padding:13px}.kp b{font-size:25px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+ section{padding:15px}
+ .rec{display:grid;grid-auto-flow:column;grid-auto-columns:112px;grid-template-columns:none;gap:11px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px;scroll-snap-type:x proximity}
+ .rec>div{min-width:0;scroll-snap-align:start}
+ .rec .cap{font-size:12px}
+ #stats{grid-template-columns:minmax(0,1fr)}
+ .gv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .f{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ input,select,button{min-width:0;width:100%;font-size:12px;padding:10px 8px}
+ #view{width:100%}
+ table{font-size:12px}
+ th,td{padding:10px 5px}
+ th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){display:none}
+ footer{font-size:11px}
+}
+@media(max-width:380px){
+ .hero{padding:24px 15px 22px}
+ .hero>div{padding-right:78px}
+ .hero-art{right:10px;width:74px}
+ .hero:before{font-size:6px}
+ .kp b{font-size:22px}
+ .rec{grid-auto-columns:100px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style></head><body><div class="w">
 <nav><strong>AFTER CREDITS<span style="color:var(--co)">.</span></strong><a href="#top">Home</a><a href="#lib">The collection</a><a href="#stats">Statistics</a><a href="#tvs">Series</a></nav>
-<header class="hero" id="top"><div><h1>Every film <b>leaves a trace.</b></h1><p>A personal record of stories watched, worlds explored, and moments that stay long after the credits roll.</p><a class="btn" href="#lib">Explore the collection</a><a class="btn alt" href="#stats">View my film stats</a><a class="btn alt" href="https://letterboxd.com/melvin_varghese/" target="_blank" rel="noopener">Find me on Letterboxd ↗</a></div></header>
+<header class="hero" id="top"><div><h1>Every film <b>leaves a trace.</b></h1><p>A personal record of stories watched, worlds explored, and moments that stay long after the credits roll.</p><a class="btn" href="#lib">Explore the collection</a><a class="btn alt" href="#stats">View my film stats</a><a class="btn alt" href="https://letterboxd.com/melvin_varghese/" target="_blank" rel="noopener">Find me on Letterboxd ↗</a></div><figure class="hero-art" id="heroArt" aria-label="Latest watched film poster"></figure></header>
 <div class="kp" id="k"></div>
 <div class="grid"><div class="col">
 <section><h2>Recently watched <small>— the latest additions</small></h2><div class="rec" id="rec"></div></section>
@@ -51,6 +98,13 @@ const n_=v=>v.toLocaleString('en-IN');
 $('k').innerHTML=[['#ffe1e0',M.length,'Movies watched'],['#fff0d2',(RT.reduce((s,m)=>s+m[4],0)/RT.length).toFixed(1)+' / 5','Average rating'],['#d9f3e6',M.filter(m=>m[3]==last).length,'Watched in '+last],['#d9f3e6',Math.round(M.reduce((s,m)=>s+(m[7]||0),0)/60),'Hours of films (estimate)'],['#dcebfb',T.reduce((s,t)=>s+(t[2]||0),0),'TV episodes listed']].filter(a=>a[1]!==0).map(([c,v,t])=>`<div style="--c:${c}"><b>${typeof v=='number'?n_(v):v}</b>${t}</div>`).join('');
 const card=m=>`<div><div class="po${m[5]?' img':''}" style="--c:${cl(m[2])}">${m[5]?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w342${m[5]}">`:e(m[0])}</div><div class="cap">${e(m[0])}</div><small>${m[1]||''} ${e(m[2])}${m[4]?' · ★ '+m[4]:''}</small></div>`;
 const recent=M.map((m,i)=>[m,i]).sort((a,b)=>b[0][3]-a[0][3]||b[1]-a[1]).map(a=>a[0]);
+const featured=recent.find(m=>m[5])||recent[0];
+if(featured){
+ const art=$('heroArt');
+ art.innerHTML=(featured[5]?'<img src="https://image.tmdb.org/t/p/w500'+e(featured[5])+'" alt="Poster for '+e(featured[0])+'" fetchpriority="high">':'<div class="hero-fallback">'+e(featured[0])+'</div>')+'<figcaption>'+e(featured[0])+(featured[1]?' · '+featured[1]:'')+'</figcaption>';
+ const img=art.querySelector('img');
+ if(img)img.onerror=()=>{art.innerHTML='<div class="hero-fallback">'+e(featured[0])+'</div><figcaption>'+e(featured[0])+'</figcaption>'};
+}else $('heroArt').hidden=true;
 $('rec').innerHTML=recent.slice(0,10).map(card).join('');
 const opt=(id,all,a)=>$(id).innerHTML=`<option value="">${all}</option>`+a.map(v=>`<option>${e(v[0])}</option>`).join('');
 const gc={};M.forEach(m=>(m[6]||[]).forEach(g=>gc[g]=(gc[g]||0)+1));const genres=Object.entries(gc).sort((a,b)=>b[1]-a[1]);
