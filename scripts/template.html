@@ -10,7 +10,7 @@ nav strong{font-family:Georgia,serif;font-size:23px;font-weight:600;letter-spaci
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17191bf2 0%,#17191be8 42%,#17191b25 100%);pointer-events:none;z-index:0}
 .hero>div{position:relative;z-index:2;max-width:700px}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.045em;margin:14px 0 18px;font-weight:500;max-width:720px}h1 b{color:var(--co);font-weight:500}.hero p{color:#c2bdb4;font-size:clamp(16px,2vw,19px);max-width:510px;margin:0 0 24px}
-.hero:before{content:"A PERSONAL FILM ARCHIVE  /  EST. 2026";position:absolute;right:35px;bottom:24px;color:#b9a58c;font-size:10px;letter-spacing:.18em;z-index:2}
+.hero-art:after{content:"A PERSONAL FILM ARCHIVE  /  EST. 2026";grid-column:1/-1;text-align:center;color:#b9a58c;font-size:9px;letter-spacing:.12em;line-height:1.4;padding:5px 2px 1px}
 
 .hero-art{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:clamp(250px,30vw,320px);margin:0;padding:11px;overflow:visible;background:#1119;border:1px solid #d9a86c55;border-radius:12px;box-shadow:0 20px 55px #0008;perspective:900px}
 .hero-poster{position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;border:1px solid #d9a86c77;border-radius:5px;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 9px 22px #0009}
@@ -67,7 +67,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
  .hero-art{position:relative;right:auto;top:auto;transform:none;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,240px);margin:22px auto 2px;gap:7px;padding:8px}
  .hero-art{position:relative;right:auto;top:auto;transform:none;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,205px);margin:22px auto 2px;gap:6px;padding:7px}
  .hero-poster:nth-child(n){transform:none}
- .hero:before{right:14px;bottom:10px;font-size:7px;letter-spacing:.1em}
+ 
  h1{font-size:clamp(35px,8vw,48px);line-height:1.02;margin:8px 0 12px}
  .hero p{font-size:14px;line-height:1.5;margin-bottom:16px}
  .btn{display:block;width:fit-content;max-width:100%;margin:0 0 8px;padding:10px 13px;font-size:12px}
@@ -91,7 +91,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
 @media(max-width:380px){
  .hero{padding:24px 15px 22px}
  .hero-art{width:min(100%,185px);gap:5px;padding:6px}
- .hero:before{font-size:6px}
+ 
  .kp b{font-size:22px}
  .rec{grid-auto-columns:100px}
 }
