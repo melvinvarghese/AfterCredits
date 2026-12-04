@@ -13,6 +13,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,7vw,82px);li
 .hero-art:after{content:"A PERSONAL FILM ARCHIVE  /  EST. 2026";grid-column:1/-1;text-align:center;color:#b9a58c;font-size:9px;letter-spacing:.12em;line-height:1.4;padding:5px 2px 1px}
 
 .hero-art{position:absolute;z-index:1;right:6%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:clamp(250px,30vw,320px);margin:0;padding:11px;overflow:visible;background:#1119;border:1px solid #d9a86c55;border-radius:12px;box-shadow:0 20px 55px #0008;perspective:900px}
+.movie-link,.hero-poster-link{display:block;color:inherit;text-decoration:none}.movie-link:hover .po,.hero-poster-link:hover .hero-poster{outline:1px solid var(--co);outline-offset:3px}.movie-link:focus-visible,.hero-poster-link:focus-visible{outline:2px solid var(--co);outline-offset:4px;border-radius:5px}
 .hero-poster{position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;border:1px solid #d9a86c77;border-radius:5px;background:linear-gradient(145deg,#3a3025,#17191b);box-shadow:0 9px 22px #0009}
 .hero-poster:nth-child(1){transform:rotate(-2deg) translateY(2px)}
 .hero-poster:nth-child(2){transform:rotate(2deg) translateY(-2px)}
@@ -98,7 +99,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style></head><body><div class="w">
 <nav><strong>AFTER CREDITS<span style="color:var(--co)">.</span></strong><a href="#top">Home</a><a href="#lib">The collection</a><a href="#stats">Statistics</a><a href="#tvs">Series</a></nav>
-<header class="hero" id="top"><div><h1>Every film <b>leaves a trace.</b></h1><p>A personal record of stories watched, worlds explored, and moments that stay long after the credits roll.</p><a class="btn" href="#lib">Explore the collection</a><a class="btn alt" href="#stats">View my film stats</a><a class="btn alt" href="https://letterboxd.com/melvin_varghese/" target="_blank" rel="noopener">Find me on Letterboxd ↗</a></div><figure class="hero-art" id="heroArt" aria-label="Latest watched film poster"></figure></header>
+<header class="hero" id="top"><div><h1>Every film <b>leaves a trace.</b></h1><p>A personal record of stories watched, worlds explored, and moments that stay long after the credits roll.</p><a class="btn" href="#lib">Explore the collection</a><a class="btn alt" href="#stats">View my film stats</a><a class="btn alt" href="https://letterboxd.com/melvin_varghese/?utm_source=melvinvarghese.in&amp;utm_medium=referral&amp;utm_campaign=after_credits" target="_blank" rel="noopener noreferrer">Find me on Letterboxd ↗</a></div><figure class="hero-art" id="heroArt" aria-label="Latest watched film poster"></figure></header>
 <div class="kp" id="k"></div>
 <div class="grid"><div class="col">
 <section><h2>Recently watched <small>— the latest additions</small></h2><div class="rec" id="rec"></div></section>
@@ -119,7 +120,9 @@ const col={English:'#ff6b78',Malayalam:'#17a2a0',Tamil:'#f5a623',Hindi:'#8b6fe0'
 const wy=w=>w||'Earlier',stars=r=>r?'★ '+r:'-',RT=M.filter(m=>m[4]),band=r=>Math.max(1,Math.floor(r));
 const n_=v=>v.toLocaleString('en-IN');
 $('k').innerHTML=[['#ffe1e0',M.length,'Movies watched'],['#fff0d2',(RT.reduce((s,m)=>s+m[4],0)/RT.length).toFixed(1)+' / 5','Average rating'],['#d9f3e6',M.filter(m=>m[3]==last).length,'Watched in '+last],['#d9f3e6',Math.round(M.reduce((s,m)=>s+(m[7]||0),0)/60),'Hours of films (estimate)'],['#dcebfb',T.reduce((s,t)=>s+(t[2]||0),0),'TV episodes listed']].filter(a=>a[1]!==0).map(([c,v,t])=>`<div style="--c:${c}"><b>${typeof v=='number'?n_(v):v}</b>${t}</div>`).join('');
-const card=m=>`<div><div class="po${m[5]?' img':''}" style="--c:${cl(m[2])}">${m[5]?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w342${m[5]}">`:e(m[0])}</div><div class="cap">${e(m[0])}</div><small>${m[1]||''} ${e(m[2])}${m[4]?' · ★ '+m[4]:''}</small></div>`;
+const tracked=url=>{const u=new URL(url);u.searchParams.set("utm_source","melvinvarghese.in");u.searchParams.set("utm_medium","referral");u.searchParams.set("utm_campaign","after_credits");return u.href};
+const tmdbUrl=m=>m[9]?tracked(`https://www.themoviedb.org/movie/${m[9]}`):"";
+const card=m=>{const url=tmdbUrl(m),content=`<div class="po${m[5]?' img':''}" style="--c:${cl(m[2])}">${m[5]?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w342${m[5]}">`:e(m[0])}</div><div class="cap">${e(m[0])}</div><small>${m[1]||''} ${e(m[2])}${m[4]?' · ★ '+m[4]:''}</small>`;return url?`<a class="movie-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="View ${e(m[0])} on TMDB">${content}</a>`:`<div>${content}</div>`};
 const recent=M.map((m,i)=>[m,i]).sort((a,b)=>b[0][3]-a[0][3]||b[1]-a[1]).map(a=>a[0]);
 const heroPool=M.filter(m=>m[5]);
 for(let i=heroPool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[heroPool[i],heroPool[j]]=[heroPool[j],heroPool[i]]}
@@ -127,7 +130,7 @@ const heroPicks=heroPool.slice(0,4);
 if(heroPicks.length){
  const art=$('heroArt');
  art.setAttribute('aria-label','Four randomly selected movie posters from the collection');
- art.innerHTML=heroPicks.map((m,i)=>'<div class="hero-poster"><img src="https://image.tmdb.org/t/p/w342'+e(m[5])+'" alt="Poster for '+e(m[0])+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><figcaption>'+e(m[0])+'</figcaption></div>').join('');
+ art.innerHTML=heroPicks.map((m,i)=>{const poster='<div class="hero-poster"><img src="https://image.tmdb.org/t/p/w342'+e(m[5])+'" alt="Poster for '+e(m[0])+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><figcaption>'+e(m[0])+'</figcaption></div>';const url=tmdbUrl(m);return url?'<a class="hero-poster-link" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="View '+e(m[0])+' on TMDB">'+poster+'</a>':poster}).join('');
  art.querySelectorAll('img').forEach((img,i)=>{img.onerror=()=>{const m=heroPicks[i];img.parentElement.innerHTML='<div class="hero-fallback">'+e(m[0])+'</div>'}});
 }else $('heroArt').hidden=true;
 $('rec').innerHTML=recent.slice(0,10).map(card).join('');
