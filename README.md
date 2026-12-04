@@ -10,6 +10,12 @@ It rebuilds every night from my Excel file, with posters and film details from T
 2. Settings → Secrets and variables → Actions → new secret `TMDB_API_KEY`
 3. Actions → Update dashboard → Run workflow
 
+## Movie Data Manager
+
+A local browser utility is available at `tools/movie-data-manager.html`. Download the HTML file and open it in a browser to review `data/not_found.csv`, look up candidate matches on TMDB, enter verified TMDB IDs, and export an updated `overrides.json`.
+
+The utility runs locally and does not write to GitHub or expose the TMDB API key. Commit the exported file as `data/overrides.json`, then run the **Update dashboard** workflow. Check the movie title and release year on TMDB before applying an ID.
+
 ## Ratings
 
 - New diary entries with a rating are read from the Letterboxd feed every night.
