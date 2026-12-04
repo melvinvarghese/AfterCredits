@@ -208,6 +208,12 @@ def main():
                 lang = info["lang"]
         rows.append([name, year, lang, watched, ratings.get((simple(name), str(year))),
                      info.get("poster"), info.get("genres", []), info.get("runtime"), info.get("director")])
+    catalog = [[key, name, year or "", lang, watched or "", info.get("id", ""), info.get("poster") or ""]
+               for (name, year, lang, watched), key in zip(movies, keys)
+               for info in [cache.get(key, {})]]
+    with open(ROOT / "data" / "movie_catalog.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([["Key", "Name", "Released", "Language", "Watched", "TMDB_ID", "Poster"]] +
+                                sorted(catalog, key=lambda row: str(row[1]).casefold()))
     for filename, head, content in (("not_found.csv", ["Key", "Name", "Released", "Language", "Watched"], missing),
                                     ("language_suggestions.csv", ["Name", "Released", "Watched", "Suggested"], suggested)):
         with open(ROOT / "data" / filename, "w", newline="", encoding="utf-8") as f:
